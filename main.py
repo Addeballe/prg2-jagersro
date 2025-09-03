@@ -21,17 +21,20 @@ def input_int(prompt):
         except ValueError:
             print("Invalid input. Enter a number.")
 
+# Horse Creation
+print("Your horse has speed and agility stats (1-6 for each stats). Points from each stat combined must add up to 8 points in total.")
+def horse_stats_assign():
+    while True:
+        speed = input_int("How much speed will your horse have?(1-6)")
+        stamina = input_int("How much stamina will your horse have?(1-6)")
+        if 1 <= stamina <= 6 and 1<= speed <= 6 and stamina + speed == 8:
+            return stamina, speed
 
+player_horse["speed"], player_horse["stamina"] = horse_stats_assign()
 player_horse["name"] = input("What is your horse's name?")
-print("Your horse has speed and agility stats, with 6 points to use for each and 8 max combined.")
-stats_valid = False
-while stats_valid == False:
-    while (player_horse["speed"] + player_horse["stamina"]) != 8:
-        while player_horse["speed"] < 1 or player_horse["speed"] > 6:
-            player_horse["speed"] = input_int("How fast is your hose?(1-6)")
-        while player_horse["stamina"] < 1 or player_horse["stamina"] > 6:
-            player_horse["stamina"] = input_int("How much stamina does your horse have?(1-6)")
-    stats_valid = True
+
+print(player_horse["name"].capitalize())
+
 
 def npc_horse():
     speed = random.randint(1,6)
@@ -44,9 +47,6 @@ def npc_horse():
     return npc_horse_x
 
 # Creation
-
-print(player_horse)
-print(npc_horse)
 
 def game_turn():
     player_speed = player_horse["speed"] + random.randint(1,6)
